@@ -2,6 +2,9 @@
 import time 
 import sys
 
+def nomarlize_customer(buyer:str) -> str:
+    return buyer.lower()
+
 def loyal_customers(buyers, min_orders):
     """Trả về list mã khách có từ min_orders đơn trở lên, xếp tăng dần theo mã."""
     # Duyệt từng đơn, đếm số đơn của khách đó, thêm vào kết quả nếu đủ điều kiện.
@@ -15,11 +18,18 @@ def loyal_customers(buyers, min_orders):
 
 def loyal_customers_fast(buyers, min_orders):
     """Giải pháp thứ hai do bạn đề xuất: cùng kết quả với loyal_customers nhưng nhanh hơn khi danh sách dài."""
-    counts = {}
-    for b in buyers:
-        counts[b] = counts.get(b, 0) + 1
-    loyal = [b for b, c in counts.items() if c >= min_orders]
-    return sorted(loyal)
+    normalize = sorted(nomarlize_customer(b.strip()) for b in buyers)
+    result = []
+    b = 0
+    while b < (len(buyers)):
+        customer = normalize[b]
+        j = b + 1
+        while j < len(buyers) and normalize[j] == customer:
+            j += 1
+        if j - b >= min_orders:
+            result.append(customer)
+        b = j
+    return result
     # raise NotImplementedError
 
 
